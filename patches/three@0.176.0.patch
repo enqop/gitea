@@ -1,0 +1,13 @@
+diff --git a/examples/jsm/libs/fflate.module.js b/examples/jsm/libs/fflate.module.js
+index 06383895963036ad297dc51421e6b2d1910f5df7..29ab678f4792be83f90c71c4bb7da0c4b1e9933e 100644
+--- a/examples/jsm/libs/fflate.module.js
++++ b/examples/jsm/libs/fflate.module.js
+@@ -1835,7 +1835,7 @@ var zh = function (d, b, z) {
+ // read zip64 extra field
+ var z64e = function (d, b) {
+     for (; b2(d, b) != 1; b += 4 + b2(d, b + 2))
+-        ;
++        if (b >= d.length) err(13);
+     return [b8(d, b + 12), b8(d, b + 4), b8(d, b + 20)];
+ };
+ // extra field length
